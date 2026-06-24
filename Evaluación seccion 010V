@@ -1,0 +1,153 @@
+def mostrar_menu():
+    print("===========MENU PRINCIPAL===========")
+    print("1. Agregar tarea")
+    print("2. Buscar tarea")
+    print("3. Eliminar tarea")
+    print("4. Actualizar estado")
+    print("5. Mostrar tareas")
+    print("6. Salir")
+    print("====================================")
+
+
+def leer_opcion():
+    while True:
+        try:
+            opcion = int(input("Ingrese una opción (1-6): "))
+            if opcion in range(1, 7):
+                return opcion
+            else:
+                print("Opción inválida. Por favor, ingrese un número entre 1 y 6.")
+        except ValueError:
+            print("Entrada inválida. Por favor, ingrese un número.")
+
+tareas = []
+
+# Opcion 1:
+def agregar_tarea(tareas):
+    titulo = input("Ingrese el título de la tarea: ")
+    descripcion = input("Ingrese la descripción de la tarea: ")
+    prioridad = input("Ingrese la prioridad de la tarea (1-10): ")
+    tiempo_estimado = float(input("Ingrese el tiempo estimado para completar la tarea (en horas): "))
+
+    if not titulo(titulo):
+        print("Error: El título no puede estar vacío.")
+        return
+    if not descripcion(descripcion):
+        print("Error: La descripción no puede estar vacía.")
+        return
+    if not prioridad(prioridad):
+        print("Error: La prioridad debe ser del 1 al 10.")
+        return
+    if not tiempo_estimado(tiempo_estimado):
+        print("Error: El tiempo estimado debe ser un número positivo.")
+        return
+
+    tarea = {
+        "titulo": titulo,
+        "descripcion": descripcion,
+        "prioridad": prioridad,
+        "tiempo": tiempo_estimado
+    }
+    tareas.append(tarea)
+    print("Tarea agregada exitosamente.")
+
+# Opcion 2:
+def buscar_tarea(tareas,descripcion):
+    for i in range(len(tareas)):
+        if tareas[i]["descripcion"] == descripcion:
+            return i
+    return -1
+
+buscar = input("Ingresa la descripción de la tarea a buscar: ")
+
+# Llama a la función pasándole la lista y el valor ingresado
+posicion = buscar_tarea(tareas, buscar)
+
+if posicion != -1:
+    print(f"\n¡Tarea encontrada en la posición {posicion}!")
+    print(f"Datos de la tarea: {tareas[posicion]}")
+else:
+    print("\nNo se encontró ninguna tarea con esa descripción.")
+
+
+# Opción 3: Eliminar tarea
+descripcion_a_eliminar = input("Ingresa la descripción de la tarea que deseas eliminar: ")
+
+# Llama a la función de búsqueda de la opción anterior
+posicion = buscar_tarea(tareas, descripcion_a_eliminar)
+
+if posicion != -1:
+    tarea_eliminada = tareas.pop(posicion)
+    print(f"¡Tarea '{tarea_eliminada['descripcion']}' eliminada con éxito!")
+else:
+    print(f"La tarea '{descripcion_a_eliminar}' no se encuentra registrada.")
+
+# Opcion 4: Actualizar estado
+
+def actualizar_estado_tareas(tareas):
+    
+    for tarea in tareas:
+        if tarea["prioridad"] >= 5:
+            tarea["completada"] = True
+        else:
+            tarea["completada"] = False
+
+print("Tareas antes de la actualización:")
+for t in tareas:
+    print(t)
+
+actualizar_estado_tareas(tareas)
+
+print("¡Estados actualizados para todos los registros!")
+print("¡Tareas después de la actualización:")
+for t in tareas:
+    print(t)
+
+# Opcion 5:
+
+ejecutando = True
+
+while ejecutando:
+    mostrar_menu()
+    leer_opcion()
+    if opcion == "1":
+        agregar_tarea(tareas)
+    elif opcion == "2":
+        buscar_tarea(tareas,descripcion)
+    elif opcion == "3":
+        descripcion_a_eliminar = input("Ingresa la descripción de la tarea que deseas eliminar: ")
+        posicion = buscar_tarea(tareas, descripcion_a_eliminar)
+
+        if posicion != -1:
+            tarea_eliminada = tareas.pop(posicion)
+            print(f"¡Tarea '{tarea_eliminada['descripcion']}' eliminada con éxito!")
+        else:
+            print(f"La tarea '{descripcion_a_eliminar}' no se encuentra registrada.")
+
+
+    elif opcion == "4":
+        actualizar_estado_tareas(tareas)
+        
+    elif opcion == "5":
+      
+        actualizar_estado_tareas(tareas)
+        
+       
+        print("=== LISTA DE TAREAS ===")
+        for tarea in tareas:
+        
+            estado_texto = "COMPLETADA" if tarea["completada"] else "PENDIENTE"
+            
+            print(f"Descripción: {tarea['descripcion']}")
+            print(f"Prioridad: {tarea['priority' if 'priority' in tarea else 'prioridad']}")
+            print(f"Tiempo estimado: {tarea['tiempo_estimado']:.1f}")
+            print(f"Estado: {estado_texto}")
+            print("********************************************")
+
+    elif opcion == "6":
+       
+        print(" “Gracias por usar el sistema. Vuelva Pronto”")
+        ejecutando = False  # Rompe el ciclo while para finalizar
+
+    else:
+        print("Opción no válida. Por favor, intente de nuevo.")
